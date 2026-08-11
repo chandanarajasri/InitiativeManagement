@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Initiative Management System</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #2c5364);
+    color: white;
+    margin: 0;
+}
+
+/* HEADER */
+.header {
+    padding: 20px;
+    text-align: center;
+}
+
+/* DASHBOARD */
+.dashboard {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.stat {
+    flex: 1;
+    background: rgba(255,255,255,0.08);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* CARD */
+.card {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+/* FORM BOX */
+.box {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+/* LABELS */
+label {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* INPUTS */
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+/* BUTTON */
+button {
+    background: linear-gradient(135deg, #00f5a0, #00d9f5);
+    border: none;
+    padding: 10px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* LIST */
+#list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+    gap: 15px;
+}
+
+.initiative-card {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 12px;
+}
+
+/* PROGRESS */
+.circle {
+    width: 100px;
+    height: 100px;
+    margin: auto;
+    border-radius: 50%;
+    background: conic-gradient(#00f5a0 0%, #444 0%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<h1>🚀 Initiative Management System</h1>
+<button id="connectBtn">Connect Wallet</button>
+</div>
+
+<div id="appContent" style="display:none;">
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+<div class="stat">Total<br><span id="total">0</span></div>
+<div class="stat">Funding<br><span id="funding">0</span> ETH</div>
+</div>
+
+<!-- ANALYTICS -->
+<div class="card">
+<h3>Analytics</h3>
+<div class="circle"><span id="progress">0%</span></div>
+<canvas id="barChart"></canvas>
+</div>
+
+<!-- FORMS -->
+<div class="card">
+<div class="grid">
+
+<!-- CREATE -->
+<div class="box">
+<h4>Create Initiative</h4>
+
+<label>Name</label>
+<input id="name" placeholder="Enter initiative name">
+
+<label>Description</label>
+<textarea id="desc" placeholder="Enter description"></textarea>
+
+<label>Category</label>
+<input id="category" placeholder="Eg: Health, Education">
+
+<label>Budget (ETH)</label>
+<input id="budget" placeholder="Optional">
+
+<label>Timeline (Days)</label>
+<input id="timeline" placeholder="Optional">
+
+<button onclick="createInitiative()">Create</button>
+</div>
+
+<!-- JOIN -->
+<div class="box">
+<h4>Join Initiative</h4>
+
+<label>Initiative ID</label>
+<input id="joinId" placeholder="Enter ID">
+
+<label>Your Name</label>
+<input id="participantName" placeholder="Enter your name">
+
+<label>Role</label>
+<select id="role">
+<option>Admin</option>
+<option>Contributor</option>
+<option>Viewer</option>
+</select>
+
+<button onclick="joinInitiative()">Join</button>
+</div>
+
+<!-- FUND -->
+<div class="box">
+<h4>Contribute</h4>
+
+<label>Initiative ID</label>
+<input id="fundId" placeholder="Enter ID">
+
+<label>Amount (Wei)</label>
+<input id="amount" placeholder="Enter amount in Wei">
+
+<button onclick="contribute()">Fund</button>
+</div>
+
+<!-- EXPENSE -->
+<div class="box">
+<h4>Add Expense</h4>
+
+<label>Initiative ID</label>
+<input id="expId" placeholder="Enter ID">
+
+<label>Purpose</label>
+<input id="purpose" placeholder="Eg: Equipment">
+
+<label>Amount</label>
+<input id="expAmount" placeholder="Enter amount">
+
+<button onclick="addExpense()">Add</button>
+</div>
+
+</div>
+</div>
+
+<!-- LIST -->
+<div class="card">
+<h3>Initiatives</h3>
+<div id="list"></div>
+</div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/web3/dist/web3.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
